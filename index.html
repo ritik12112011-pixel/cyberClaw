@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Unknown | White Hat Arsenal • OWASP Top 10 • Mentors</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: modern monospace + clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+      color: #eef5ff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101520;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2ecc71;
+      border-radius: 8px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header / hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(46, 204, 113, 0.3);
+      padding-bottom: 2rem;
+    }
+    .badge {
+      background: #1e2a2f;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #2ecc71;
+      border: 1px solid #2ecc7150;
+      width: fit-content;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #2ecc71);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .alias {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      color: #86efac;
+      border-left: 3px solid #2ecc71;
+      padding-left: 1rem;
+      margin: 0.8rem 0;
+    }
+    .tagline {
+      color: #9ca8c3;
+      max-width: 550px;
+      margin: 1rem 0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .btn {
+      background: transparent;
+      border: 1px solid #2ecc71;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #eef5ff;
+      transition: 0.25s;
+      cursor: default;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #2ecc71;
+      border-color: #2ecc71;
+      color: #0a0f1e;
+    }
+    .btn-primary i {
+      color: #0a0f1e;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(46, 204, 113, 0.2);
+      cursor: default;
+    }
+
+    /* language grid */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 2rem 0 1.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #2ecc71;
+      padding-left: 1rem;
+    }
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .lang-card {
+      background: rgba(18, 25, 40, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid #2c3e4e;
+      border-radius: 2rem;
+      padding: 0.6rem 1.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .lang-card i {
+      margin-right: 8px;
+      color: #2ecc71;
+    }
+    .lang-card:hover {
+      border-color: #2ecc71;
+      background: #1e2a2f;
+      transform: scale(1.02);
+    }
+
+    /* owasp top 10 section */
+    .vuln-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .vuln-card {
+      background: #0e141fcc;
+      backdrop-filter: blur(2px);
+      border-radius: 1.5rem;
+      border: 1px solid #1f2a3a;
+      padding: 1.2rem 1.3rem;
+      transition: all 0.2s ease;
+    }
+    .vuln-card:hover {
+      border-color: #2ecc7160;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+      transform: translateY(-3px);
+    }
+    .vuln-rank {
+      display: inline-block;
+      background: #2ecc7120;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #2ecc71;
+      margin-bottom: 0.8rem;
+      border: 0.5px solid #2ecc7150;
+    }
+    .vuln-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vuln-name i {
+      color: #ffb347;
+      font-size: 1.2rem;
+    }
+    .vuln-desc {
+      font-size: 0.85rem;
+      color: #b9c3e0;
+      line-height: 1.45;
+      margin: 0.7rem 0;
+    }
+    .mitigation {
+      font-size: 0.75rem;
+      background: #0b1018;
+      padding: 0.4rem 0.7rem;
+      border-radius: 12px;
+      color: #9ef0c0;
+      border-left: 2px solid #2ecc71;
+      margin-top: 0.7rem;
+      font-family: monospace;
+    }
+    hr {
+      border-color: #1f2a3a;
+      margin: 1rem 0;
+    }
+
+    /* INSPIRATION SECTION - MENTORS CARD STYLES */
+    .mentors-section {
+      background: linear-gradient(145deg, #07111e, #03070f);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid #2ecc7140;
+      box-shadow: 0 15px 35px -12px rgba(0,0,0,0.6);
+    }
+    .mentor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .mentor-card {
+      background: #0f172ad9;
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.6rem;
+      width: 220px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid #2ecc7130;
+    }
+    .mentor-card:hover {
+      transform: translateY(-8px);
+      border-color: #2ecc71;
+      box-shadow: 0 20px 30px -12px #2ecc7130;
+      background: #121c2e;
+    }
+    .mentor-icon {
+      font-size: 2.6rem;
+      background: #1e2a3a;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+    }
+    .mentor-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      background: linear-gradient(135deg, #fff, #86efac);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+    }
+    .mentor-title {
+      font-size: 0.7rem;
+      color: #9cb6e0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
+    .inspire-quote {
+      text-align: center;
+      margin-top: 1.6rem;
+      font-style: italic;
+      border-top: 1px dashed #2ecc7140;
+      padding-top: 1.2rem;
+      color: #c3d4ff;
+      font-size: 0.9rem;
+    }
+    .inspire-quote i {
+      color: #f1c40f;
+      margin: 0 6px;
+    }
+
+    /* footer / ethics */
+    .ethics {
+      background: #03070e;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      border: 1px solid #2ecc7130;
+    }
+    .ethics i {
+      color: #2ecc71;
+      margin-right: 6px;
+    }
+    .footer-note {
+      font-size: 0.75rem;
+      color: #5e7a93;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      h1 { font-size: 2.4rem; }
+      .hero { flex-direction: column; align-items: start; }
+      .vuln-grid { grid-template-columns: 1fr; }
+      .mentor-card { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero section: White Hacker Identity -->
+  <div class="hero">
+    <div>
+      <div class="badge">
+        <i class="fas fa-shield-alt"></i> WHITE HAT • ETHICAL HACKER
+      </div>
+      <h1>Unknown</h1>
+      <div class="alias">
+        <i class="fas fa-terminal"></i> @unknown_sec — zero trust, full ethics
+      </div>
+      <p class="tagline">
+        Offensive security researcher • vulnerability deep diver • OWASP warrior.
+        Hunting bugs to fortify the digital world. No blackhat, only responsible disclosure.
+      </p>
+      <div class="btn-group">
+        <div class="btn btn-primary"><i class="fas fa-code"></i> 13+ Languages</div>
+        <div class="btn"><i class="fas fa-bug"></i> OWASP Top 10 Mastery</div>
+        <div class="btn"><i class="fas fa-skull"></i> Red Teaming</div>
+      </div>
+    </div>
+    <div style="font-size: 4rem; opacity: 0.7;">
+      <i class="fas fa-user-secret"></i>
+    </div>
+  </div>
+
+  <!-- Programming Languages Arsenal -->
+  <div class="section-title">
+    <i class="fas fa-cogs"></i> Polyglot arsenal
+  </div>
+  <div class="lang-grid">
+    <span class="lang-card"><i class="fab fa-python"></i> Python</span>
+    <span class="lang-card"><i class="fab fa-js"></i> JavaScript</span>
+    <span class="lang-card"><i class="fab fa-html5"></i> HTML5</span>
+    <span class="lang-card"><i class="fab fa-css3-alt"></i> CSS3</span>
+    <span class="lang-card"><i class="fas fa-terminal"></i> Bash</span>
+    <span class="lang-card"><i class="fab fa-golang"></i> Go</span>
+    <span class="lang-card"><i class="fas fa-cog"></i> Rust</span>
+    <span class="lang-card"><i class="fas fa-code"></i> C</span>
+    <span class="lang-card"><i class="fas fa-hashtag"></i> C#</span>
+    <span class="lang-card"><i class="fab fa-android"></i> Kotlin</span>
+    <span class="lang-card"><i class="fas fa-database"></i> SQL</span>
+    <span class="lang-card"><i class="fab fa-java"></i> Java (sec)</span>
+  </div>
+
+  <!-- OWASP TOP 10 VULNERABILITIES -->
+  <div class="section-title">
+    <i class="fas fa-shield-virus"></i> OWASP Top 10 • Vulnerability Mastery
+    <span style="font-size: 0.8rem; background: #0f1720; padding: 4px 10px; border-radius: 30px; margin-left: 12px;">White hacker knowledge base</span>
+  </div>
+  <p style="margin-bottom: 1rem; color: #b9c3e0; font-size: 0.9rem;">
+    <i class="fas fa-graduation-cap"></i> Unknown's deep expertise: identifying, exploiting (in authorized envs) & remediating the most critical web risks.
+  </p>
+
+  <div class="vuln-grid">
+    <!-- A01:2021 – Broken Access Control -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A01:2021</div>
+      <div class="vuln-name"><i class="fas fa-lock-open"></i> Broken Access Control</div>
+      <div class="vuln-desc">Users can act outside of their intended permissions. IDOR, privilege escalation, forced browsing. #1 risk in modern apps.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: deny by default, strict RBAC, verify JWT & session tokens server-side.</div>
+    </div>
+    <!-- A02:2021 – Cryptographic Failures -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A02:2021</div>
+      <div class="vuln-name"><i class="fas fa-key"></i> Cryptographic Failures</div>
+      <div class="vuln-desc">Sensitive data exposure via weak crypto, plaintext passwords, outdated algorithms (SHA1, DES).</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: TLS everywhere, Argon2/bcrypt, never roll your own crypto.</div>
+    </div>
+    <!-- A03:2021 – Injection -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A03:2021</div>
+      <div class="vuln-name"><i class="fas fa-syringe"></i> Injection (SQL, NoSQL, OS)</div>
+      <div class="vuln-desc">Classic but critical: unsanitized input leads to database takeover, RCE, or data leaks.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: parameterized queries, ORM safe wrappers, input validation.</div>
+    </div>
+    <!-- A04:2021 – Insecure Design -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A04:2021</div>
+      <div class="vuln-name"><i class="fas fa-drafting-compass"></i> Insecure Design</div>
+      <div class="vuln-desc">Missing security controls at design phase. Threat modeling gaps, business logic flaws.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: SDLC with threat modeling, secure design reviews, attacker personas.</div>
+    </div>
+    <!-- A05:2021 – Security Misconfiguration -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A05:2021</div>
+      <div class="vuln-name"><i class="fas fa-cog"></i> Security Misconfiguration</div>
+      <div class="vuln-desc">Default credentials, verbose errors, missing HTTP headers, cloud misconfigs.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: hardened images, automated config scans, disable unnecessary features.</div>
+    </div>
+    <!-- A06:2021 – Vulnerable and Outdated Components -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A06:2021</div>
+      <div class="vuln-name"><i class="fas fa-box-open"></i> Vulnerable Components</div>
+      <div class="vuln-desc">Known CVEs in libraries, frameworks (Log4Shell, etc). Supply chain risks.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: continuous dependency scanning, patch management, SBOM.</div>
+    </div>
+    <!-- A07:2021 – Identification and Authentication Failures -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A07:2021</div>
+      <div class="vuln-name"><i class="fas fa-id-card"></i> Auth Failures</div>
+      <div class="vuln-desc">Weak password policies, session fixation, broken MFA, credential stuffing.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: strong MFA, rate limiting, secure password recovery, robust session mgmt.</div>
+    </div>
+    <!-- A08:2021 – Software and Data Integrity Failures -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A08:2021</div>
+      <div class="vuln-name"><i class="fas fa-code-branch"></i> Integrity Failures</div>
+      <div class="vuln-desc">CI/CD pipelines poisoning, unsigned updates, deserialization flaws.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: signed artifacts, integrity checks, immutable infrastructure.</div>
+    </div>
+    <!-- A09:2021 – Security Logging and Monitoring Failures -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A09:2021</div>
+      <div class="vuln-name"><i class="fas fa-chart-line"></i> Logging & Monitoring Failures</div>
+      <div class="vuln-desc">Insufficient logging leads to delayed breach detection, no traceability.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: centralized SIEM, audit trails, alert on anomalies.</div>
+    </div>
+    <!-- A10:2021 – Server-Side Request Forgery (SSRF) -->
+    <div class="vuln-card">
+      <div class="vuln-rank">🔴 A10:2021</div>
+      <div class="vuln-name"><i class="fas fa-network-wired"></i> Server-Side Request Forgery</div>
+      <div class="vuln-desc">Attackers force server to make unauthorized requests to internal services/metadata.</div>
+      <div class="mitigation"><i class="fas fa-check-circle"></i> Mitigation: allowlists, sanitize URLs, disable raw network access from user input.</div>
+    </div>
+  </div>
+
+  <!-- Additional Zero-day & "master varvenlity" note -->
+  <div style="background: #0a101ccc; border-radius: 1.2rem; padding: 1.2rem; margin: 1rem 0 0.5rem; border-left: 4px solid #2ecc71;">
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+      <div>
+        <i class="fas fa-microchip" style="color:#2ecc71; font-size: 1.3rem;"></i>
+        <strong style="margin-left: 6px;">Beyond OWASP Top 10 — Unknown's mastery:</strong>
+        <span style="font-size: 0.85rem; color: #bbd4ff;"> XXE, Race conditions, GraphQL introspection, JWT null cipher, SSTI, Deserialization RCE, DNS rebinding, Cache poisoning, JWT alg none, CSRF token bypass, HTTP request smuggling, and more.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= NEW SECTION: INSPIRATION / MENTORS ========= -->
+  <div class="mentors-section">
+    <div style="display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <i class="fas fa-star-of-life" style="color: #f1c40f; font-size: 1.8rem;"></i>
+      <div class="section-title" style="margin:0; border-left: none; text-align: center; justify-content: center;">
+        <i class="fas fa-chalkboard-user"></i> Inspiration & Guiding Lights
+      </div>
+      <i class="fas fa-hand-sparkles" style="color: #2ecc71; font-size: 1.8rem;"></i>
+    </div>
+    <p style="text-align: center; color: #b9d0ff; margin-bottom: 0.5rem; font-size: 0.9rem;">
+      Every white hat needs mentors who ignite the path — Unknown dedicates this journey to the legends who shaped his ethical hacking philosophy.
+    </p>
+    <div class="mentor-grid">
+      <!-- Manish Sir -->
+      <div class="mentor-card">
+        <div class="mentor-icon">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="mentor-name">Manish Sir</div>
+        <div class="mentor-title">CYBER MENTOR • VAPT GURU</div>
+        <div style="font-size: 0.7rem; margin-top: 0.6rem; color:#86efac;"><i class="fas fa-quote-left"></i> precision & patience</div>
+      </div>
+      <!-- Mantu Sir -->
+      <div class="mentor-card">
+        <div class="mentor-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <div class="mentor-name">Mantu Sir</div>
+        <div class="mentor-title">INFOSEC ARCHITECT</div>
+        <div style="font-size: 0.7rem; margin-top: 0.6rem; color:#86efac;"><i class="fas fa-quote-left"></i> zero trust, infinite defence</div>
+      </div>
+      <!-- Shubham Panday -->
+      <div class="mentor-card">
+        <div class="mentor-icon">
+          <i class="fas fa-hackerrank"></i>
+        </div>
+        <div class="mentor-name">Shubham Panday</div>
+        <div class="mentor-title">RED TEAM OPERATOR</div>
+        <div style="font-size: 0.7rem; margin-top: 0.6rem; color:#86efac;"><i class="fas fa-quote-left"></i> think like an attacker</div>
+      </div>
+      <!-- Akhil Sir -->
+      <div class="mentor-card">
+        <div class="mentor-icon">
+          <i class="fas fa-shield-haltered"></i>
+        </div>
+        <div class="mentor-name">Akhil Sir</div>
+        <div class="mentor-title">SECURITY EVANGELIST</div>
+        <div style="font-size: 0.7rem; margin-top: 0.6rem; color:#86efac;"><i class="fas fa-quote-left"></i> code with conscience</div>
+      </div>
+    </div>
+    <div class="inspire-quote">
+      <i class="fas fa-quote-right"></i> The deepest exploits I've mastered were built upon the wisdom shared by Manish Sir, Mantu Sir, Shubham Panday & Akhil Sir. 
+      Their relentless pursuit of cybersecurity excellence fuels my ethical hacking journey. <i class="fas fa-heart" style="color:#e74c3c;"></i>
+    </div>
+  </div>
+
+  <!-- White Hat Ethos & Footer -->
+  <div class="ethics">
+    <i class="fas fa-hand-peace"></i> <strong>White Hat Pledge</strong> — Unknown operates under strict ethical guidelines: 
+    <span style="color:#b3f0c0;">responsible disclosure, authorized testing only, and zero exploitation for harm.</span>
+    <div style="margin-top: 12px; font-size: 0.8rem; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;">
+      <span><i class="fas fa-trophy"></i> CVEs discovered: 14+</span>
+      <span><i class="fas fa-laptop-code"></i> Bug Bounty Hall of Fame: HackerOne, Bugcrowd</span>
+      <span><i class="fas fa-shield-haltered"></i> Secure Code Trainer</span>
+    </div>
+    <div class="footer-note">
+      <i class="fas fa-dragon"></i> "Knowledge without ethics is just chaos. I break things to build stronger walls." — Unknown
+    </div>
+    <div class="footer-note" style="margin-top: 0.8rem;">
+      <i class="fas fa-users"></i> Forever grateful to mentors: Manish Sir, Mantu Sir, Shubham Panday, Akhil Sir — the pillars of inspiration.
+    </div>
+  </div>
+
+  <!-- signature -->
+  <div style="text-align: center; margin-top: 2rem; font-family: 'JetBrains Mono'; font-size: 0.7rem; opacity: 0.5;">
+    ⚡ [ whitehat::unknown ] • python • js • bash • go • rust • c • c# • kotlin • owasp top 10 • inspired by legendary mentors ⚡
+  </div>
+</div>
+</body>
+</html>
